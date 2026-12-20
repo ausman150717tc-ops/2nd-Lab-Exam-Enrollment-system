@@ -27,3 +27,19 @@ class Enrollment:
         else:
             self.enrollments[student_id].remove(subject)
             print("Subject successfully dropped.")
+
+    def view_subjects_and_units(self, student_id):
+        if student_id not in self.enrollments or not self.enrollments[student_id]:
+            print("No enrolled subjects found.")
+            return
+
+        total_units = 0
+
+        print("\nEnrolled Subjects and Units:")
+
+        for subject in self.enrollments[student_id]:
+            units = self.subject_units[subject]
+            print(f"{subject} - {units} units")
+            total_units += units
+
+        print("-------------------------")
