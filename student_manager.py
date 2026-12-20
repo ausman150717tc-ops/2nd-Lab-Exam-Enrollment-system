@@ -12,3 +12,16 @@ class StudentManager:
             for student in self.students:
                 student.display_info()
                 print("--------------------")
+
+    def search_student(self, search):
+        found = False
+
+        for student in self.students:
+         if (student.student_id.lower() == search.lower()
+                or student.name.lower() == search.lower()):
+
+            student.display_info()
+            found = True
+
+        if not found:
+            print("Student not found.")
