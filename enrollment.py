@@ -19,3 +19,11 @@ class Enrollment:
             print("Enrolled Subjects:")
             for subject in self.enrollments[student_id]:
                 print("-", subject)
+    def drop_subject(self, student_id, subject):
+        if student_id not in self.enrollments:
+           print("No enrollment found.")
+        elif subject not in self.enrollments[student_id]:
+           print("Subject not found.")
+        else:
+            self.enrollments[student_id].remove(subject)
+            print("Subject successfully dropped.")
